@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Email Analyser — Local SOC Threat Triage</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <span class="brand-name">Phishing Email Analyser</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="status-pill" title="All analysis runs locally in your browser">
+          <span class="dot" aria-hidden="true"></span>
+          Runs locally — nothing uploaded
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle Light or Dark Mode">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Light Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <h1>Is that email trying to trick you?</h1>
+      <p class="hero-subtitle">
+        Paste a suspicious message below to inspect social-engineering tactics, deceptive links, risky attachments, and authentication headers—privately in your browser.
+      </p>
+
+      <div class="trust-grid">
+        <div class="trust-card">
+          <h3>🔒 Private by design</h3>
+          <p>Everything runs in plain JavaScript inside your browser. No servers, no AI APIs, no tracking, and no data leaves your device.</p>
+        </div>
+        <div class="trust-card">
+          <h3>📊 Explainable by design</h3>
+          <p>No mysterious black-box score. Every warning sign shows the exact text matched, why it matters, and how many points it added.</p>
+        </div>
+        <div class="trust-card">
+          <h3>🧭 Honest by design</h3>
+          <p>This is an educational triage tool—not a definitive verdict. A low score does not confirm an email is safe.</p>
+        </div>
+        <div class="trust-card trust-card-amber">
+          <h3>⚠️ Read this first</h3>
+          <p><strong>Avoid clicking suspicious links or opening attachments just to test them.</strong> Verify important requests via the organisation’s official website, app, or known phone number.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card input-card" aria-label="Email Input">
+      <div class="card-header">
+        <h2>Paste Suspicious Email</h2>
+        <span class="badge-muted">Body or full raw email</span>
+      </div>
+
+      <textarea
+        id="emailInput"
+        rows="10"
+        placeholder="Paste the email content here (you can also include headers at the top, or use the optional header box below)..."
+        aria-label="Email content to analyse"
+      ></textarea>
+
+      <details class="accordion" id="headersAccordion">
+        <summary>Optional: paste the email headers separately</summary>
+        <div class="accordion-body">
+          <p class="helper-text">
+            If you copied email headers separately (e.g., <code>From:</code>, <code>Reply-To:</code>, <code>Authentication-Results:</code>), paste them here.
+          </p>
+          <textarea
+            id="headersInput"
+            rows="5"
+            placeholder="From: ...&#10;Reply-To: ...&#10;Authentication-Results: spf=fail; dkim=fail; dmarc=fail"
+            aria-label="Optional email headers"
+          ></textarea>
+        </div>
+      </details>
+
+      <div class="action-row">
+        <button id="analyseBtn" class="btn btn-primary" type="button">Analyse Email</button>
+        <button id="clearBtn" class="btn btn-secondary" type="button">Clear</button>
+      </div>
+
+      <div class="demo-bar">
+        <span class="demo-label">Try a fictional demo:</span>
+        <div class="demo-buttons">
+          <button class="demo-btn" type="button" data-demo="obvious">Obvious Phishing</button>
+          <button class="demo-btn" type="button" data-demo="sophisticated">Sophisticated Phishing</button>
+          <button class="demo-btn" type="button" data-demo="m365">Fake Microsoft 365</button>
+          <button class="demo-btn" type="button" data-demo="parcel">Fake Parcel Delivery</button>
+          <button class="demo-btn" type="button" data-demo="bec">Fake Invoice / BEC</button>
+          <button class="demo-btn" type="button" data-demo="legit">Legitimate Email</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsContainer" class="card" style="display: none; margin-top: 24px;" aria-live="polite"></section>
+  </main>
+
+  <footer class="container footer" style="padding: 24px 0; text-align: center; color: var(--text-muted); font-size: 0.84rem;">
+    <p>Local Browser Analysis — No email text, headers, or indicators leave your device.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
